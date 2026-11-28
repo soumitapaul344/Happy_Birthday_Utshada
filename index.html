@@ -168,6 +168,21 @@ h1{font-size:clamp(2.4rem,7vw,4.6rem)}h2{font-size:clamp(1.8rem,5vw,3rem)}
  .btn{font-size:1rem;padding:11px 24px}
  .hand{font-size:1.3rem}
 }
+#p-gift>div:first-of-type{transition:height .8s .6s,opacity .6s .6s}
+@media(max-width:620px){
+ #p-gift{gap:10px}
+ #p-gift.opened>div:first-of-type{height:0!important;opacity:0;overflow:hidden}
+ #p-gift.opened>h2{font-size:1.4rem}
+ .surprise{flex-direction:column;flex-wrap:nowrap;gap:0;align-items:center}
+ .cut{width:150px;height:150px;margin-bottom:-26px;z-index:2;transform:rotate(-6deg)}
+ .st{font-size:22px}
+ .coupon{width:100%;max-width:360px;padding:30px 16px 16px;text-align:center}
+ .coupon h2{white-space:normal;font-size:1.6rem}
+ .coupon p{font-size:.92rem}
+ .coupon .hand{font-size:1.2rem}
+ .warn{text-align:left;font-size:.85rem}
+ #acceptGift{width:100%;margin-top:4px}
+}
 /* confetti */
 .conf{position:fixed;top:-20px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -362,14 +377,14 @@ let z=10;for(let i=0;i<SINGLE_WALL.length;i++){const w=document.createElement('d
 /* cake */
 cake.onclick=()=>{if(cake.classList.contains('out'))return;cake.classList.add('out');confetti();cakeTxt.textContent='yaaay! your wish is on its way 🌠';cakeNext.style.visibility='visible'};
 /* gift */
-gift.onclick=()=>{if(gift.classList.contains('open')){return}gift.classList.add('open');surprise.classList.add('show');confetti(80);giftNext.style.visibility='visible'};
+gift.onclick=()=>{if(gift.classList.contains('open')){return}gift.classList.add('open');document.getElementById('p-gift').classList.add('opened');surprise.classList.add('show');confetti(80);giftNext.style.visibility='visible'};
 acceptGift.onclick=e=>{e.stopPropagation();acceptGift.textContent='accepted! 👟💙 good boy';confetti(120)};
 
 function onEnter(n){
  if(n==2){flip.classList.remove('go');calTxt.textContent='hmm... let me check 🗓️';setTimeout(()=>{flip.classList.add('go');calTxt.textContent="it's 30th November!! 🎉";confetti(60)},1400)}
  if(n==4||n==10)confetti(150);
 }
-restart.onclick=()=>{env.classList.remove('open');cake.classList.remove('out');cakeNext.style.visibility='hidden';gift.classList.remove('open');surprise.classList.remove('show');acceptGift.textContent="I accept, ma'am 🙇";giftNext.style.visibility='hidden';document.querySelectorAll('.cap').forEach(f=>f.classList.remove('pop','done'));opened.clear();capCount.textContent=0;show(0)};
+restart.onclick=()=>{env.classList.remove('open');cake.classList.remove('out');cakeNext.style.visibility='hidden';gift.classList.remove('open');document.getElementById('p-gift').classList.remove('opened');surprise.classList.remove('show');acceptGift.textContent="I accept, ma'am 🙇";giftNext.style.visibility='hidden';document.querySelectorAll('.cap').forEach(f=>f.classList.remove('pop','done'));opened.clear();capCount.textContent=0;show(0)};
 </script>
 </body>
 </html>
